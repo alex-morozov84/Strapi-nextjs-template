@@ -1,0 +1,30 @@
+# node/pnpm
+node_modules/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+
+# env
+.env
+.env.local
+apps/*/.env
+apps/*/.env.local
+
+# next
+apps/site/.next/
+apps/site/.turbo/
+apps/site/coverage/
+
+# strapi
+apps/cms/.cache/
+apps/cms/.tmp/
+apps/cms/build/
+apps/cms/public/uploads/
+
+# misc
+.DS_Store
+dist/
+coverage/
+
+ai/
+.cursor/

@@ -1,0 +1,60 @@
+/* Тема и доступность (a11y) */
+
+/* Масштаб шрифта по умолчанию */
+:root {
+  --a11y-scale: 1;
+}
+
+/* Базовый размер шрифта */
+html {
+  font-size: 16px;
+}
+
+/* Увеличиваем root font-size, если внутри документа есть контейнер a11y */
+/* Это позволяет масштабировать rem даже при атрибуте на дочернем контейнере */
+html:has([data-theme='a11y']) {
+  font-size: calc(16px * 1.25);
+}
+
+/* Режим для слабовидящих: увеличенный шрифт и более явные фокусы */
+:where([data-theme='a11y']) {
+  --a11y-scale: 1.25;
+}
+
+:where([data-theme='a11y']) *:focus-visible {
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+
+/* Переменные темы для режима a11y (высокий контраст, увеличенные радиусы) */
+:where([data-theme='a11y']) {
+  /* Размеры/радиусы */
+  --radius: 0.875rem; /* 14px */
+
+  /* Базовые цвета: высокий контраст на тёмном фоне */
+  --background: oklch(0 0 0); /* почти чёрный фон */
+  --foreground: oklch(1 0 0); /* белый текст */
+  --card: oklch(0.1 0 0); /* панель/карточка чуть светлее фона */
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.1 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Акценты и действия */
+  --primary: oklch(1 0 0); /* белая кнопка/элементы */
+  --primary-foreground: oklch(0.145 0 0); /* тёмный текст на белом */
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.9 0.2 100); /* ярко-жёлтый акцент */
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.65 0.25 27);
+
+  /* Границы, инпуты, кольцо фокуса */
+  --border: oklch(0.6 0 0); /* светлая граница на тёмном */
+  --input: oklch(0.6 0 0);
+  --ring: oklch(0.9 0.2 100); /* совпадает с акцентом для фокуса */
+}
+
+/* Цвет фокуса в a11y-режиме подстраиваем под --ring */
+:where([data-theme='a11y']) *:focus-visible {
+  outline-color: var(--ring);
+}
