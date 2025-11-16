@@ -4,6 +4,8 @@ packages:
 
 onlyBuiltDependencies:
   - '@swc/core'
+  - '@tailwindcss/oxide'
   - core-js-pure
   - esbuild
   - sharp
+  - unrs-resolver
